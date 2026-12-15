@@ -1,0 +1,33 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Orion MMORPG</title>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600&family=Alegreya:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#172033;color:#e8e4d8;font:16px Alegreya,serif;overflow:hidden}
+input,select,button{font:inherit;padding:10px;background:#172033;color:#e8e4d8;border:1px solid #d9a93f;border-radius:3px}button{cursor:pointer;background:#2c3850}
+#login{position:fixed;inset:0;display:flex;z-index:2;overflow:auto}video{position:fixed;width:100%;height:100%;object-fit:cover}
+form{position:relative;margin:auto;display:grid;gap:10px;width:min(92vw,360px);padding:24px;background:#2c3850;border:3px double #d9a93f}h1{font:44px 'Grenze Gotisch',serif;color:#d9a93f}
+.p{position:fixed;background:#172033d9;border:1px solid #d9a93f;padding:8px;display:none}.on .p{display:block}
+#status{top:8px;left:8px;width:210px}.bar{height:10px;background:#000;margin:4px 0}.bar i{display:block;height:100%;width:100%;background:#a8323a}#mp{background:#3566b8}
+#map{top:8px;right:8px;width:110px;height:110px;padding:0}#map i{position:absolute;width:5px;height:5px;background:#e8e4d8}
+#chat{left:8px;bottom:8px;width:min(340px,55vw)}#log{height:100px;overflow:auto;font-size:14px;overflow-wrap:anywhere}#msg{width:100%;padding:6px}
+#act{position:fixed;right:12px;bottom:14px;display:none;gap:8px}.on #act{display:flex}#act button{width:72px;height:72px;border-radius:50%;touch-action:none}
+#joy{position:fixed;left:24px;bottom:190px;width:120px;height:120px;border-radius:50%;border:2px solid #d9a93f;display:none;touch-action:none}
+@media(pointer:coarse){.on #joy{display:block}}
+.on #bar{display:flex;gap:10px;align-items:center;bottom:8px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.orb{position:relative;width:64px;height:64px;border-radius:50%;overflow:hidden;background:#000;border:3px solid #d9a93f;display:grid;place-items:center}.orb i{position:absolute;bottom:0;width:100%;height:100%;background:#b3262f;z-index:-1}.orb{isolation:isolate}#mp{background:#2759c4}
+.xp{height:8px;background:#000;margin-top:6px}.xp i{display:block;height:100%;width:0;background:#e6b422}
+#night{position:fixed;inset:0;pointer-events:none;background:#0a104088;text-align:center;padding-top:140px;opacity:0;transition:opacity 3s}.night #night{opacity:1}
+@media(max-width:1000px){.on #bar{bottom:auto;top:130px}}
+</style></head><body>
+<div id="game"></div>
+<div id="night"><b>A noite caiu: o ouro dos monstros vale o dobro</b></div><div id="login"><video src="assets/bg-login.mp4" autoplay muted loop playsinline onerror="this.remove()"></video>
+<form id="f"><h1>Orion MMORPG</h1>
+<input id="name" placeholder="Nome do personagem" required><input id="pass" type="password" placeholder="Senha" required>
+<select id="race" aria-label="Raça"><option value="humano">Humano, Aliança (+10 vida)</option><option value="elfo">Elfo, Aliança (+20 mana)</option><option value="orc">Orc, Horda (+3 ataque)</option><option value="mortovivo">Morto-vivo, Horda (+5 vida, +10 mana)</option></select>
+<select id="cls" aria-label="Classe"><option value="guerreiro">Guerreiro (130 vida, corpo a corpo)</option><option value="mago">Mago (120 mana, longo alcance)</option><option value="cacador">Caçador (alcance médio)</option><option value="sacerdote">Sacerdote (100 mana)</option></select>
+<label>Cor do equipamento <input id="tint" type="color" value="#ffffff"></label>
+<button>Entrar no mundo</button><p id="err" role="alert">Se o nome já existe, a senha recupera o personagem.</p></form></div>
+<div id="status" class="p"><b id="who"></b><div id="quest"></div></div>
+<div id="bar" class="p"><div class="orb"><i id="hp"></i>Vida</div><div><button id="pot">Poção</button><div class="xp"><i id="xp"></i></div></div><div class="orb"><i id="mp"></i>Mana</div></div><div id="map" class="p"></div>
+<div id="chat" class="p"><div id="log"></div><input id="msg" maxlength="160" placeholder="/criar Nome, /convidar, /g"></div>
+<div id="joy"></div><div id="act"><button id="talk">Falar</button><button id="atk">Atacar</button></div>
+<script src="/vendor/phaser.min.js"></script><script src="/socket.io/socket.io.js"></script><script src="game.js"></script></body></html>

@@ -1,0 +1,4 @@
+{"name":"orion-mmorpg","version":"0.1.0","main":"server.js","engines":{"node":">=18"},
+"scripts":{"build":"echo ok","start":"node server.js","test":"playwright test"},
+"dependencies":{"express":"^4.21.2","socket.io":"^4.8.1","phaser":"3.87.0"},
+"devDependencies":{"@playwright/test":"^1.49.0"}}
